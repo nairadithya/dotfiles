@@ -34,3 +34,6 @@ end
 function fish_greeting
     bash ~/bin/machine-report.sh
 end
+
+# Added by Antigravity CLI installer
+set -gx PATH "/home/adithya/.local/bin" $PATH

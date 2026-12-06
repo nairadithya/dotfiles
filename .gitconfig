@@ -7,3 +7,15 @@
 	defaultBranch = main
 [github]
 	user = nairadithya
+[diff]
+	tool = difftastic
+[difftool]
+	prompt = false
+[difftool "difftastic"]
+	cmd = difft "$LOCAL" "$REMOTE"
+[pager]
+	difftool = true
+[alias]
+	dft = difftool
+	dshow = "!f() { GIT_EXTERNAL_DIFF=difft git show --ext-diff \"${1:-HEAD}\"; }; f"
+	dlog = -c diff.external=difft log -p --ext-diff
