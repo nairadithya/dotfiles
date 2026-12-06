@@ -1,0 +1,26 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+selection=$(printf '%s\n' \
+    'Wi-Fi' \
+    'Bluetooth' \
+    'Toggle audio mute' \
+    'Volume up' \
+    'Volume down' \
+    'Brightness up' \
+    'Brightness down' \
+    'Toggle do not disturb' \
+    'Power menu' |
+    fuzzel --dmenu --placeholder='[ system ]' --lines=9) || exit 0
+
+case "$selection" in
+    'Wi-Fi') exec "$HOME/.config/fuzzel/scripts/connections-menu" wifi ;;
+    'Bluetooth') exec "$HOME/.config/fuzzel/scripts/connections-menu" bluetooth ;;
+    'Toggle audio mute') wpctl set-mute @DEFAULT_AUDIO_SINK@ toggle ;;
+    'Volume up') wpctl set-volume -l 1.0 @DEFAULT_AUDIO_SINK@ 5%+ ;;
+    'Volume down') wpctl set-volume @DEFAULT_AUDIO_SINK@ 5%- ;;
+    'Brightness up') brightnessctl set 10%+ ;;
+    'Brightness down') brightnessctl set 10%- ;;
+    'Toggle do not disturb') "$HOME/.config/waybar/scripts/dnd" toggle >/dev/null ;;
+    'Power menu') exec "$HOME/.config/fuzzel/scripts/power-menu" ;;
+esac

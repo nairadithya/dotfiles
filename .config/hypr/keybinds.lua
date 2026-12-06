@@ -16,6 +16,7 @@ hl.bind(mainMod .. " + Q", hl.dsp.exec_cmd("~/.config/fuzzel/scripts/power-menu"
 hl.bind(mainMod .. " + E", hl.dsp.exec_cmd(fileManager))
 hl.bind(mainMod .. " + SHIFT + space", hl.dsp.window.float({ action = "toggle" }))
 hl.bind(mainMod .. " + R", hl.dsp.exec_cmd(menu))
+hl.bind(mainMod .. " + I", hl.dsp.exec_cmd("~/.config/fuzzel/scripts/system-menu"))
 hl.bind(mainMod .. " + escape", hl.dsp.exec_cmd("hyprlock"))
 -- Ignore the ThinkPad Fn + 4 sleep key, including while locked.
 hl.bind("XF86Sleep", hl.dsp.exec_cmd("true"), { locked = true })
@@ -89,4 +90,4 @@ hl.define_submap("resize", function()
 end)
 
 -- Hold Alt + backslash to dictate with Hex.
-hl.bind("ALT + backslash", hl.dsp.global("hex:dictation"))
+hl.bind("ALT + backslash", hl.dsp.global("anomaly.hex:dictation"))

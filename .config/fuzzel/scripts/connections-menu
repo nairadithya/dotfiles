@@ -1,0 +1,84 @@
+#!/usr/bin/env python3
+import subprocess
+import sys
+
+
+def run(*args):
+    return subprocess.run(args, check=True, text=True, capture_output=True).stdout
+
+
+def fields(line):
+    result = []
+    current = []
+    escaped = False
+    for char in line:
+        if escaped:
+            current.append(char)
+            escaped = False
+        elif char == "\\":
+            escaped = True
+        elif char == ":":
+            result.append("".join(current))
+            current = []
+        else:
+            current.append(char)
+    result.append("".join(current))
+    return result
+
+
+def wifi():
+    active = set(run("nmcli", "-g", "UUID", "connection", "show", "--active").splitlines())
+    connections = []
+    for line in run("nmcli", "-t", "-f", "UUID,TYPE,NAME", "connection", "show").splitlines():
+        uuid, kind, name = fields(line)
+        if kind in ("802-11-wireless", "wifi"):
+            connected = uuid in active
+            label = f"{'connected' if connected else 'saved'}  {name} [{uuid[:8]}]"
+            connections.append((label, ["nmcli", "connection", "down" if connected else "up", "uuid", uuid]))
+    return sorted(connections, key=lambda entry: not entry[0].startswith("connected  "))
+
+
+def bluetooth():
+    devices = []
+    for line in run("bluetoothctl", "devices", "Paired").splitlines():
+        parts = line.split(" ", 2)
+        if len(parts) != 3 or parts[0] != "Device":
+            continue
+        _, address, name = parts
+        info = run("bluetoothctl", "info", address)
+        connected = any(line.strip() == "Connected: yes" for line in info.splitlines())
+        label = f"{'connected' if connected else 'paired'}  {name} [{address}]"
+        devices.append((label, ["bluetoothctl", "disconnect" if connected else "connect", address]))
+    return sorted(devices, key=lambda entry: not entry[0].startswith("connected  "))
+
+
+def main():
+    kind = sys.argv[1]
+    choices = wifi() if kind == "wifi" else bluetooth()
+    if not choices:
+        subprocess.run(["notify-send", "Connections", f"No {'saved Wi-Fi networks' if kind == 'wifi' else 'paired Bluetooth devices'} found."])
+        return
+    menu = subprocess.run(
+        ["fuzzel", "--dmenu", f"--placeholder=[ {kind} ]"],
+        input="".join(label + "\n" for label, _ in choices),
+        text=True,
+        capture_output=True,
+    )
+    if menu.returncode != 0:
+        return
+    selected = menu.stdout.rstrip("\n")
+    for label, command in choices:
+        if selected == label:
+            result = subprocess.run(command, check=True, capture_output=True, text=True)
+            if command[0] == "bluetoothctl" and "Failed" in result.stdout:
+                raise RuntimeError(result.stdout.strip())
+            return
+
+
+if __name__ == "__main__":
+    try:
+        main()
+    except (OSError, RuntimeError, subprocess.CalledProcessError) as error:
+        detail = getattr(error, "stderr", "") or str(error)
+        subprocess.run(["notify-send", "Connection failed", detail.strip()])
+        sys.exit(1)
