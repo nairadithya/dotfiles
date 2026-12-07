@@ -19,3 +19,5 @@
 	dft = difftool
 	dshow = "!f() { GIT_EXTERNAL_DIFF=difft git show --ext-diff \"${1:-HEAD}\"; }; f"
 	dlog = -c diff.external=difft log -p --ext-diff
+[includeIf "gitdir:~/projects/mosaic/"]
+	path = ~/.gitconfig-mosaic

@@ -74,6 +74,7 @@ in
     sioyek
     hunspellDicts.en_GB-ise # jinx-languages "en_GB" (via enchant)
     slack
+    discord
     claude-code
     fastfetch
     starship # config.fish runs `starship init fish`
