@@ -89,7 +89,7 @@ window#waybar {
     padding: 0px 12px;
     margin: 8px;
     font-size: 1.2rem;
-    color: @fg;
+    color: @on_surface;
 }
 
 #workspaces button {

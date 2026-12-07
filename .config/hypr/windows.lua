@@ -1,7 +1,7 @@
 -- Keep Slack and the WhatsApp Web app together on workspace 5.
 for _, class in ipairs({
     "^[Ss]lack$",
-    "^zen\\.webapp-.*$", -- Zen Taskbar Tab / Web App
+    "^chrome-web\\.whatsapp\\.com__.*$", -- chromium --app=https://web.whatsapp.com
 }) do
     hl.window_rule({
         name = "workspace-5-" .. class,

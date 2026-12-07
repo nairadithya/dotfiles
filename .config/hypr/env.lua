@@ -1,1 +1,1 @@
-hl.env("XDG_DATA_DIRS", os.getenv("HOME") .. "/.local/share:/usr/local/share:/usr/share")
+-- XDG_DATA_DIRS is set by NixOS; overriding it hides every app/icon from fuzzel.

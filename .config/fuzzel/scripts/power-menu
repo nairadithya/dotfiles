@@ -1,4 +1,4 @@
-#!/usr/bin/lua
+#!/usr/bin/env lua
 local options = {
     { "Lock", "hyprlock" },
     { "Shut down", "systemctl poweroff" },

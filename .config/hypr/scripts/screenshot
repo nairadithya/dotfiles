@@ -1,4 +1,4 @@
-#!/bin/bash
+#!/usr/bin/env bash
 
 # Ensure Wayland display is available
 export WAYLAND_DISPLAY="${WAYLAND_DISPLAY:-wayland-1}"
