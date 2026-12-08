@@ -117,6 +117,7 @@ in
     };
     gtk.enable = true;
     hyprcursor.enable = true;
+    enable = true;
   };
 
   # ── Dark mode ──────────────────────────────────────────────────
