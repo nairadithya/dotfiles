@@ -80,11 +80,14 @@ in
     fastfetch
     starship # config.fish runs `starship init fish`
     broot # fish `br` function
+    typst
 
     #Dev Tooling
     github-cli
     gcc
     gnumake
+    uv
+    bun
 
     # Fonts (ghostty, waybar, fnott all use CaskaydiaCove)
     nerd-fonts.caskaydia-cove
