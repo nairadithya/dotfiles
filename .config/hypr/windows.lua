@@ -1,7 +1,9 @@
--- Keep Slack and the WhatsApp Web app together on workspace 5.
+-- Keep Slack, WhatsApp and Vesktop (Discord) together on workspace 5.
 for _, class in ipairs({
     "^[Ss]lack$",
+    "^[Vv]esktop$",
     "^chrome-web\\.whatsapp\\.com__.*$", -- chromium --app=https://web.whatsapp.com
+    "^chrome-hnpfjngllnobngcgfapefoaidbinmjnm-.*$", -- installed WhatsApp Web app
 }) do
     hl.window_rule({
         name = "workspace-5-" .. class,

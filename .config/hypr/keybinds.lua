@@ -46,7 +46,7 @@ hl.bind(mainMod .. " + SHIFT + L", hl.dsp.window.move({ direction = "right" }))
 hl.bind(mainMod .. " + SHIFT + J", hl.dsp.window.move({ direction = "down" }))
 hl.bind(mainMod .. " + SHIFT + K", hl.dsp.window.move({ direction = "up" }))
 
--- Cycle between Slack and WhatsApp in their tabbed group on workspace 5.
+-- Cycle through the Slack/WhatsApp/Vesktop tabbed group on workspace 5.
 hl.bind(mainMod .. " + ALT + H", hl.dsp.group.prev())
 hl.bind(mainMod .. " + ALT + L", hl.dsp.group.next())
 

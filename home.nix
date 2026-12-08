@@ -74,8 +74,9 @@ in
     sioyek
     hunspellDicts.en_GB-ise # jinx-languages "en_GB" (via enchant)
     slack
-    discord
+    vesktop
     claude-code
+    
     fastfetch
     starship # config.fish runs `starship init fish`
     broot # fish `br` function
@@ -90,6 +91,7 @@ in
   ];
 
   fonts.fontconfig.enable = true;
+  programs.antigravity.enable = true;
 
   # ── Dark mode ──────────────────────────────────────────────────
   # color-scheme is what the portal reports to browsers / libadwaita;
@@ -141,7 +143,12 @@ in
     package = pkgs.emacs-pgtk; # native Wayland
     # Packages with native modules come from Nix, prebuilt against their
     # C libraries (jinx needs enchant headers that aren't on the system).
-    extraPackages = epkgs: [ epkgs.jinx ];
+    # Tree-sitter grammars also come from Nix, built against the same
+    # tree-sitter as this Emacs (no runtime compiling or ABI mismatches).
+    extraPackages = epkgs: [
+      epkgs.jinx
+      epkgs.treesit-grammars.with-all-grammars
+    ];
   };
 
   # Replaces emacs.service.d/override.conf. Hyprland autostart already

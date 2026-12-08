@@ -6,6 +6,7 @@
 
   boot.loader.systemd-boot.enable = true;
   boot.loader.efi.canTouchEfiVariables = true;
+  boot.loader.systemd-boot.configurationLimit = 10; # cap boot menu + /boot usage
   boot.kernelPackages = pkgs.linuxPackages_latest;
 
   # btrfs subvolumes (subvol= options come from hardware-configuration.nix)
@@ -21,10 +22,12 @@
 
   hardware.enableRedistributableFirmware = true;
   hardware.graphics.enable = true;
+
   hardware.bluetooth = {
     enable = true; # BlueZ daemon; bluetuith/waybar talk to it over D-Bus
     powerOnBoot = true;
   };
+
   services.fwupd.enable = true;
   services.tailscale.enable = true;
 
@@ -40,12 +43,31 @@
   programs.fish.enable = true;
   programs.hyprland.enable = true;
 
+  # Login screen: greetd running tuigreet on tty1. It lists the session
+  # files Hyprland installs and remembers the last user and session.
+  services.greetd = {
+    enable = true;
+    useTextGreeter = true; # keep boot/kernel messages off the greeter
+    settings.default_session = {
+      user = "greeter";
+      command = lib.concatStringsSep " " [
+        "${pkgs.tuigreet}/bin/tuigreet"
+        "--time --asterisks --remember --remember-session"
+        "--sessions ${config.services.displayManager.sessionData.desktops}/share/wayland-sessions"
+      ];
+    };
+  };
+
   # Dark mode: dconf stores the color-scheme preference, and the GTK
   # portal exposes it (org.freedesktop.appearance) to Chromium, Firefox,
   # Electron and libadwaita apps.
   programs.dconf.enable = true;
   xdg.portal.extraPortals = [ pkgs.xdg-desktop-portal-gtk ];
   programs.firefox.enable = true;
+
+  # Provides /lib64/ld-linux-x86-64.so.2 so prebuilt generic-Linux binaries
+  # run, e.g. the self-updating Antigravity agent backend (~/.gemini/bin/agy).
+  programs.nix-ld.enable = true;
   environment.systemPackages = with pkgs; [
     git
     vim
@@ -56,20 +78,20 @@
   # Needed for hyprlock to verify your password.
   security.pam.services.hyprlock = { };
 
-  # Logseq still runs from flatpak (see .config/hypr/apps.lua).
-  services.flatpak.enable = true;
-  systemd.services.flatpak-update = {
-    description = "Update flatpaks";
-    path = [ pkgs.flatpak ];
-    script = "flatpak update --noninteractive --assumeyes";
-    startAt = "daily";
-  };
+  # Secret Service (org.freedesktop.secrets) for Electron/Chromium apps
+  # (Antigravity, VS Code, Slack...). Unlocked with the login password via greetd.
+  services.gnome.gnome-keyring.enable = true;
+  security.pam.services.greetd.enableGnomeKeyring = true;
 
   nix.settings.experimental-features = [ "nix-command" "flakes" ];
 
-  # Allow all unfree packages. This also covers home.nix: with
-  # useGlobalPkgs, home-manager uses this nixpkgs and ignores its own
-  # nixpkgs.config.
+  # Delete old generations (and store paths only they use) weekly.
+  nix.gc = {
+    automatic = true;
+    dates = "weekly";
+    options = "--delete-older-than 14d";
+  };
+
   nixpkgs.config.allowUnfree = true;
 
   system.stateVersion = "26.11";
