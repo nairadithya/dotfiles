@@ -46,12 +46,9 @@ in
     hypridle
     hyprlock
     hyprpolkitagent
-    hyprpicker # hyprshot --freeze
+    hyprshutdown # power menu: close apps cleanly, then exit
+    inputs.hyprscreenshot.packages.${pkgs.stdenv.hostPlatform.system}.hyprscreenshot
 
-    # Screenshots (vendored hyprshot + screenshot script)
-    grim
-    slurp
-    swappy
     wl-clipboard
     jq
     libnotify # notify-send
@@ -95,6 +92,32 @@ in
 
   fonts.fontconfig.enable = true;
   programs.antigravity.enable = true;
+
+  # ── Cursor ─────────────────────────────────────────────────────
+  # Bibata (Modern Classic shape) recoloured to the atlas palette. The
+  # package builds both formats: SVG hyprcursors for Hyprland (sharp at
+  # any scale, so the 4K@2x and 1440p@1x monitors match) and xcursors for
+  # GTK/Qt/XWayland. Hyprland reads the theme from hypr/env.lua.
+  home.pointerCursor = {
+    name = "Bibata-Caelestia";
+    size = 24;
+    package = pkgs.bibata-caelestia.overrideAttrs {
+      env.SCHEME_COLOURS = builtins.toJSON {
+        surface = "121212"; # fill
+        primary = "ffffff"; # outline ("ff6507" for an orange outline)
+        secondary = "ff6507";
+        outline = "737373";
+        surfaceContainerHigh = "404040";
+        # busy/progress spinner segments
+        blue = "ff6507";
+        red = "ff6507";
+        yellow = "ff9a57";
+        green = "ffffff";
+      };
+    };
+    gtk.enable = true;
+    hyprcursor.enable = true;
+  };
 
   # ── Dark mode ──────────────────────────────────────────────────
   # color-scheme is what the portal reports to browsers / libadwaita;

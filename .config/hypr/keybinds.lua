@@ -2,8 +2,11 @@ local mainMod = "SUPER"
 
 hl.bind(mainMod .. " + V", hl.dsp.exec_cmd([[ghostty --class=com.nairadithya.clipse -e bash -c 'exec clipse']]))
 hl.bind(mainMod .. " + RETURN", hl.dsp.exec_cmd(emacs))
-hl.bind(mainMod .. " + SHIFT + O", hl.dsp.exec_cmd("~/.config/hypr/scripts/hyprshot --clipboard-only -m region --freeze"))
-hl.bind(mainMod .. " + O", hl.dsp.exec_cmd("~/.config/hypr/scripts/hyprshot --clipboard-only -m window --freeze"))
+-- Screenshots: SUPER+SHIFT+O selects a region (annotate, then copy/save from
+-- its toolbar); SUPER+O copies the focused window straight to the clipboard.
+local screenshot = "hyprscreenshot -n -o ~/pictures/screenshots"
+hl.bind(mainMod .. " + SHIFT + O", hl.dsp.exec_cmd(screenshot))
+hl.bind(mainMod .. " + O", hl.dsp.exec_cmd(screenshot .. [[ --action copy -r "$(hyprctl activewindow -j | jq -r '"\(.at[0]),\(.at[1]) \(.size[0])x\(.size[1])"')"]]))
 hl.bind(mainMod .. " + SHIFT + RETURN", hl.dsp.exec_cmd(terminal))
 hl.bind(mainMod .. " + PERIOD", hl.dsp.exec_cmd([[emacsclient -c -F '((title . "emacs-agenda"))' -e '(org-agenda-list)']]))
 hl.bind(mainMod .. " + B", hl.dsp.exec_cmd(browser))

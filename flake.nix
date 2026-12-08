@@ -4,6 +4,11 @@
 
     home-manager.url = "github:nix-community/home-manager";
     home-manager.inputs.nixpkgs.follows = "nixpkgs";
+
+    # Not in nixpkgs yet, and needs newer hyprtoolkit/hyprgraphics than
+    # nixpkgs has; its flake builds those for hyprscreenshot only.
+    hyprscreenshot.url = "github:hyprwm/hyprscreenshot/v0.1.0";
+    hyprscreenshot.inputs.nixpkgs.follows = "nixpkgs";
   };
 
   outputs = { nixpkgs, home-manager, ... }@inputs: {
