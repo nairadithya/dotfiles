@@ -26,6 +26,8 @@ if [[ "${1:-}" == toggle ]]; then
         printf '%s\n' "$pid" > "$state_file"
         paused=true
     fi
+    # Refresh the waybar module now (config.signal = 8); harmless if waybar is down.
+    pkill -RTMIN+8 waybar || true  # process is .waybar-wrapped, so no -x
 fi
 
 if [[ "$paused" == true ]]; then

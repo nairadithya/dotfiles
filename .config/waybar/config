@@ -34,7 +34,7 @@
 	},
 	"clock": {
 		"format": "[ {:%a %d %B, %H:%M} ]",
-		"interval": 1,
+		"interval": 60, // no seconds shown; waybar aligns ticks to the minute
 		"tooltip": true,
 		"tooltip-format": "<tt>{calendar}</tt>",
 		"calendar": {
@@ -53,7 +53,8 @@
 	"custom/dnd": {
 		"exec": "~/.config/waybar/scripts/dnd",
 		"return-type": "json",
-		"interval": 2,
+		"interval": 30, // catches fnott restarting; toggles refresh via signal 8
+		"signal": 8,
 		"on-click": "~/.config/waybar/scripts/dnd toggle"
 	},
 	"wireplumber": {
