@@ -7,6 +7,10 @@
 	defaultBranch = main
 [github]
 	user = nairadithya
+# Use SSH for GitHub everywhere, including https:// URLs pasted or
+# baked into remotes (the mosaic include overrides the key it uses).
+[url "git@github.com:"]
+	insteadOf = https://github.com/
 [diff]
 	tool = difftastic
 [difftool]

@@ -7,6 +7,17 @@
   boot.loader.systemd-boot.enable = true;
   boot.loader.efi.canTouchEfiVariables = true;
   boot.loader.systemd-boot.configurationLimit = 10; # cap boot menu + /boot usage
+  # The TPM unlocks the disk unattended, so the boot menu must not allow
+  # editing the kernel command line (init=/bin/sh would be a root shell).
+  boot.loader.systemd-boot.editor = false;
+
+  # Unlock LUKS from the TPM2 at boot, no passphrase (the initrd is
+  # systemd-based, which handles this). Enrolled once with:
+  #   systemd-cryptenroll --tpm2-device=auto --tpm2-pcrs=7 /dev/nvme0n1p2
+  # PCR 7 is the Secure Boot state, so kernel updates don't break it. The
+  # passphrase keyslot stays as the fallback (asked if the TPM refuses,
+  # e.g. after a firmware settings change; re-enroll then).
+  boot.initrd.luks.devices."cryptroot".crypttabExtraOpts = [ "tpm2-device=auto" ];
   boot.kernelPackages = pkgs.linuxPackages_latest;
 
   # btrfs subvolumes (subvol= options come from hardware-configuration.nix)
@@ -15,6 +26,13 @@
   fileSystems."/nix".options = [ "compress=zstd" "noatime" ];
   fileSystems."/swap".options = [ "noatime" ];
   swapDevices = [ { device = "/swap/swapfile"; } ];
+  # Compressed swap in RAM, used before the swapfile (higher priority), so
+  # memory pressure stays fast instead of hitting the disk.
+  zramSwap = {
+    enable = true;
+    algorithm = "zstd";
+    memoryPercent = 50;
+  };
 
   networking.hostName = "megamind";
   networking.networkmanager.enable = true;
@@ -102,6 +120,10 @@
   security.pam.services.greetd.enableGnomeKeyring = true;
 
   nix.settings.experimental-features = [ "nix-command" "flakes" ];
+  # Hard-link identical files in /nix/store as they're added; the disk is tight.
+  nix.settings.auto-optimise-store = true;
+  # Also deduplicate what's already in the store, weekly.
+  nix.optimise.automatic = true;
 
   # Delete old generations (and store paths only they use) weekly.
   nix.gc = {
