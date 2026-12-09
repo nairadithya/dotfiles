@@ -47,7 +47,7 @@ hl.config({
 	    active_border = accent,
 	    inactive_border = bgMutedPlus,
 	},
-	layout = scrolling,
+	layout = "scrolling",
 	allow_tearing = false,
     },
     decoration = {
@@ -68,14 +68,14 @@ hl.config({
         col = {
             border_active = accent,
             border_inactive = bgMutedPlus,
-            border_locked_active = "rgb(c44d05)",
+            border_locked_active = accentDim,
             border_locked_inactive = bgMuted,
         },
         groupbar = {
             col = {
                 active = accent,
                 inactive = bgMuted,
-                locked_active = "rgb(c44d05)",
+                locked_active = accentDim,
                 locked_inactive = bgMuted,
             },
         },

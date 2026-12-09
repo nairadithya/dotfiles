@@ -85,10 +85,12 @@ hl.bind("switch:off:Lid Switch", hl.dsp.exec_cmd([[sleep 0.5; hyprctl dispatch '
 hl.bind("ALT + R", hl.dsp.submap("resize"))
 
 hl.define_submap("resize", function()
-    hl.bind("L", hl.dsp.exec_cmd("hyprctl dispatch resizeactive 10 0"), { repeating = true })
-    hl.bind("H", hl.dsp.exec_cmd("hyprctl dispatch resizeactive -10 0"), { repeating = true })
-    hl.bind("K", hl.dsp.exec_cmd("hyprctl dispatch resizeactive 0 -10"), { repeating = true })
-    hl.bind("J", hl.dsp.exec_cmd("hyprctl dispatch resizeactive 0 10"), { repeating = true })
+    -- hyprctl dispatch takes Lua under the Lua config, so use dispatchers directly.
+    local function grow(x, y) return hl.dsp.window.resize({ x = x, y = y, relative = true }) end
+    hl.bind("L", grow(10, 0), { repeating = true })
+    hl.bind("H", grow(-10, 0), { repeating = true })
+    hl.bind("K", grow(0, -10), { repeating = true })
+    hl.bind("J", grow(0, 10), { repeating = true })
     hl.bind("escape", hl.dsp.submap("reset"))
 end)
 
