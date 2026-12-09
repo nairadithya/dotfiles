@@ -80,8 +80,6 @@
 		"tooltip-format-wifi": "{essid} ({signalStrength}%)",
 		"tooltip-format-ethernet": "{ifname}",
 		"on-click": "ghostty -e nmtui",
-		"on-click-right": "nm-connection-editor",
-		// "on-click": "uwsm app -- footclient --app-id=nmtui sh -c 'sleep 0.1; nmtui'"
 	},
 	"battery": {
 		"states": {

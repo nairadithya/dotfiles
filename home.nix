@@ -72,14 +72,15 @@ in
     slack
     vesktop
     claude-code
-    
+
     fastfetch
     starship # config.fish runs `starship init fish`
     broot # fish `br` function
     typst
 
-    #Dev Tooling
+    # Dev tooling
     github-cli
+    difftastic # difft, used by the git difftool and dft/dshow/dlog aliases
     gcc
     gnumake
     uv

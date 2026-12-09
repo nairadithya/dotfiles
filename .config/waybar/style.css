@@ -12,9 +12,6 @@ window#waybar {
     background: @bg;
 }
 
-#battery.charging {
-    color: @accent;
-}
 #battery.charging:hover {
     color: shade(@accent, 1.1);
 }
