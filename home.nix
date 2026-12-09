@@ -61,7 +61,6 @@ in
     playerctl
     pavucontrol
     bluetuith
-    networkmanagerapplet # nm-connection-editor
 
     # Script interpreters (power-menu is lua, connections-menu is python)
     lua
@@ -152,7 +151,9 @@ in
     package = pkgs.chromium;
     commandLineArgs = [
       "--ozone-platform-hint=auto" # native Wayland
-      "--enable-features=WaylandWindowDecorations"
+      # one --enable-features only: Chromium ignores all but the last.
+      # AcceleratedVideoDecodeLinuxGL turns on VA-API decode under Wayland.
+      "--enable-features=WaylandWindowDecorations,AcceleratedVideoDecodeLinuxGL,AcceleratedVideoDecodeLinuxZeroCopyGL"
     ];
   };
 

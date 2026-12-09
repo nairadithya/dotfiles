@@ -22,6 +22,24 @@
 
   hardware.enableRedistributableFirmware = true;
   hardware.graphics.enable = true;
+  # VA-API driver for Iris Xe: hardware video decode in Chromium/mpv.
+  hardware.graphics.extraPackages = [ pkgs.intel-media-driver ];
+  environment.sessionVariables.LIBVA_DRIVER_NAME = "iHD";
+
+  # ── Power ──────────────────────────────────────────────────────
+  # power-saver / balanced / performance profiles (powerprofilesctl).
+  services.power-profiles-daemon.enable = true;
+  # Intel thermal daemon: throttles before the firmware's hard limits.
+  services.thermald.enable = true;
+  # Battery state over D-Bus; powers off cleanly at 2% instead of dying.
+  # (HybridSleep, the default, needs hibernate, which isn't set up.)
+  services.upower = {
+    enable = true;
+    percentageLow = 10;
+    percentageCritical = 5;
+    percentageAction = 2;
+    criticalPowerAction = "PowerOff";
+  };
 
   hardware.bluetooth = {
     enable = true; # BlueZ daemon; bluetuith/waybar talk to it over D-Bus
