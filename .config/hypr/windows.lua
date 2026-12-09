@@ -47,7 +47,7 @@ hl.config({
 	    active_border = accent,
 	    inactive_border = bgMutedPlus,
 	},
-	layout = "scrolling",
+	layout = "dwindle",
 	allow_tearing = false,
     },
     decoration = {
