@@ -6,7 +6,7 @@
 
   boot.loader.systemd-boot.enable = true;
   boot.loader.efi.canTouchEfiVariables = true;
-  boot.loader.systemd-boot.configurationLimit = 10; # cap boot menu + /boot usage
+  boot.loader.systemd-boot.configurationLimit = 5; # cap boot menu + /boot usage
   # The TPM unlocks the disk unattended, so the boot menu must not allow
   # editing the kernel command line (init=/bin/sh would be a root shell).
   boot.loader.systemd-boot.editor = false;
@@ -43,8 +43,21 @@
   # VA-API driver for Iris Xe: hardware video decode in Chromium/mpv.
   hardware.graphics.extraPackages = [ pkgs.intel-media-driver ];
   environment.sessionVariables.LIBVA_DRIVER_NAME = "iHD";
+  # Headless Chromium for scripts that look in /usr/bin (extract-taste skill).
+  environment.sessionVariables.CHROME_PATH = "/etc/profiles/per-user/adithya/bin/chromium";
+  # Electron/Chromium apps run natively on Wayland instead of via XWayland.
+  environment.sessionVariables.NIXOS_OZONE_WL = "1";
 
   # ── Power ──────────────────────────────────────────────────────
+  # A short press of the power key suspends instead of powering off.
+  # Something sent a stray KEY_POWER on 2026-12-09 and shut the machine down.
+  services.logind.settings.Login.HandlePowerKey = "suspend";
+  # The MCHOSE G3 V2 mouse (BT 2717:32b0) declares Power/Sleep keys on its
+  # keyboard/consumer HID nodes; none of its buttons send them, so stop
+  # logind treating it as a power switch.
+  services.udev.extraRules = ''
+    SUBSYSTEM=="input", KERNEL=="event*", ATTRS{id/vendor}=="2717", ATTRS{id/product}=="32b0", TAG-="power-switch"
+  '';
   # power-saver / balanced / performance profiles (powerprofilesctl).
   services.power-profiles-daemon.enable = true;
   # Intel thermal daemon: throttles before the firmware's hard limits.

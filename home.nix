@@ -68,9 +68,11 @@ in
 
     # Apps
     sioyek
+    mpv
     hunspellDicts.en_GB-ise # jinx-languages "en_GB" (via enchant)
     slack
     vesktop
+    cider-2 # Apple Music client
     claude-code
 
     fastfetch
@@ -88,6 +90,7 @@ in
 
     # Fonts (ghostty, waybar, fnott all use CaskaydiaCove)
     nerd-fonts.caskaydia-cove
+    ibm-plex # Sans, Serif, Mono, Condensed, Math and CJK variants
   ];
 
   fonts.fontconfig.enable = true;
