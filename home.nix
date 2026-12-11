@@ -76,6 +76,7 @@ in
     claude-code
     opencode
     opencode-desktop
+    antigravity-cli
 
     fastfetch
     starship # config.fish runs `starship init fish`
@@ -96,7 +97,6 @@ in
   ];
 
   fonts.fontconfig.enable = true;
-  programs.antigravity.enable = true;
 
   # ── Cursor ─────────────────────────────────────────────────────
   # Bibata (Modern Classic shape) recoloured to the atlas palette. The
