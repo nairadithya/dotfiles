@@ -74,6 +74,8 @@ in
     vesktop
     cider-2 # Apple Music client
     claude-code
+    opencode
+    opencode-desktop
 
     fastfetch
     starship # config.fish runs `starship init fish`
