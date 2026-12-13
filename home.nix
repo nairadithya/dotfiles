@@ -74,6 +74,7 @@ in
     vesktop
     cider-2 # Apple Music client
     claude-code
+    (callPackage ./pkgs/claude-desktop/package.nix { }) # not in nixpkgs yet
     opencode
     opencode-desktop
     antigravity-cli

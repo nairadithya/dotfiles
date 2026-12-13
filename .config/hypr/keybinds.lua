@@ -30,12 +30,12 @@ hl.bind("XF86AudioLowerVolume", hl.dsp.exec_cmd("wpctl set-volume @DEFAULT_AUDIO
 hl.bind("XF86AudioMute", hl.dsp.exec_cmd("wpctl set-mute @DEFAULT_AUDIO_SINK@ toggle"), { locked = true, repeating = true })
 hl.bind("XF86MonBrightnessDown", hl.dsp.exec_cmd("brightnessctl set 10%-"), { locked = true, repeating = true })
 hl.bind("XF86MonBrightnessUp", hl.dsp.exec_cmd("brightnessctl set 10%+"), { locked = true, repeating = true })
-hl.bind("XF86AudioPlay", hl.dsp.exec_cmd("playerctl play"), { locked = true })
-hl.bind("XF86AudioPause", hl.dsp.exec_cmd("playerctl pause"), { locked = true })
+hl.bind("XF86AudioPlay", hl.dsp.exec_cmd("playerctl --player=cider,%any play"), { locked = true })
+hl.bind("XF86AudioPause", hl.dsp.exec_cmd("playerctl --player=cider,%any pause"), { locked = true })
 
-hl.bind("CTRL + ALT + space", hl.dsp.exec_cmd("playerctl play-pause"))
-hl.bind("CTRL + ALT + left", hl.dsp.exec_cmd("playerctl previous"))
-hl.bind("CTRL + ALT + right", hl.dsp.exec_cmd("playerctl next"))
+hl.bind("CTRL + ALT + space", hl.dsp.exec_cmd("playerctl --player=cider,%any play-pause"))
+hl.bind("CTRL + ALT + left", hl.dsp.exec_cmd("playerctl --player=cider,%any previous"))
+hl.bind("CTRL + ALT + right", hl.dsp.exec_cmd("playerctl --player=cider,%any next"))
 hl.bind("CTRL + ALT + up", hl.dsp.exec_cmd("wpctl set-volume -l 1.0 @DEFAULT_AUDIO_SINK@ 5%+"), { repeating = true })
 hl.bind("CTRL + ALT + down", hl.dsp.exec_cmd("wpctl set-volume @DEFAULT_AUDIO_SINK@ 5%-"), { repeating = true })
 
